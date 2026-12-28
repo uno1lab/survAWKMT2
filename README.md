@@ -6,9 +6,7 @@ To install the package from the CRAN:
 install.packages("survAWKMT2")
 ```
 
-## Development version
-
-To install the development version of the survAWKMT2 (a bug fix version):
+To install the most updated version:
 
 ``` r
 devtools::install_github("uno1lab/survAWKMT2")
