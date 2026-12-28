@@ -1,85 +1,5 @@
-#' @name survAWKMT2-package
-#' @aliases  survAWKMT2-package
-#' @docType  package
-#' @title Two-Sample Tests Based on Weighted Differences of Kaplan-Meier Curves
-#' @description
-#' Tests for equality of two survival functions based on integrated weighted differences of two Kaplan-Meier curves.
-#' @author Miki Horiguchi, Hajime Uno
-#' @references
-#' Uno H, Tian L, Claggett B, Wei LJ. A versatile test for equality of two survival functions based on weighted differences of Kaplan-Meier curves.
-#' Statistics in Medicine 2015, 34, 3680-3695. doi:10.1002/sim.6591.
-#' @seealso
-#' survival
-#' @examples
-#' D        = survival::pbc[1:312, c(2,3,4)] #The pbc data from 'survival' package
-#' D$status = as.numeric(D$status==2)
-#' D$trt    = as.numeric(D$trt==2)
-#' names(D) = c("time", "status", "arm")
-#' tau      = max(D[D[,2]==1,1])
-#' nmethod  = 10 #Recommended to specify at least 10000 (default) or larger.
-#'
-#' a = AWKMT2(indata=D, tau=tau, c_first=0, c_last=4, c_by=0.1, method="permutation",
-#'            nmethod=nmethod, seed=1, v1=TRUE, v2=TRUE, test="1_side")
-#' print(a)
-NULL
-
-#' Adaptively Weighted Kaplan-Meier Tests
-#'
-#' Performs the two-sample tests based on adaptively weighted differences between two Kaplan-Meier curves proposed by Uno, Tian, Claggett and Wei (2015).
-#'
-#'
-#' @usage
-#' AWKMT2(indata, tau, c_first=0, c_last=4, c_by=0.1, method="permutation",
-#'        nmethod=10000, seed=1, v1=TRUE, v2=TRUE, test="1_side")
-#'
-#' @param indata          A data matrix (data frame). The 1st column is time-to-event variable, the 2nd column is event indicator (1=event, 0=censor), and the 3rd column is the treatment indicator (1=treat, 0=control). No missing values are allowed in this data matrix.
-#' @param tau             A numeric value to specify the time interval of interest. The end of study time will be a general choice.
-#' @param c_first         A first number in range to specify the search area of "c" for the versatile tests by Uno et al. (2015). Default is \code{0}.
-#' @param c_last          A last number in range to specify the search area of "c" for the versatile tests by Uno et al. (2015). Default is \code{4}.
-#' @param c_by            A number to specify the search area of "c" for the versatile tests by Uno et al. (2015). Default is \code{0.1}.
-#' @param method          A name of the resampling method. It supports \code{"permutation"} (default) and \code{"perturbation"}.
-#' @param nmethod         A number of iterations for the resampling. Recommended to specify at least \code{10000} (default) or larger.
-#' @param seed            An integer value, used for the random number generation in the resampling procedures. Default is \code{1}.
-#' @param v1              Choice of the test statistic. When \code{TRUE} (default), v1 proposed by Uno et al. (2015) is used as a test statistic.
-#' @param v2              Choice of the test statistic. When \code{TRUE} (default), v2 proposed by Uno et al. (2015) is used as a test statistic.
-#' @param test            Specify \code{"1_side"} for the one-sided test where the alternative hypothesis is that treatment group is superior to control group with respect to survival.
-#'                        Specify \code{"2_side"} for the two-sided test where the alternative hypothesis is that treatment group is not equal to control group with respect to survival.
-#'                        Default is \code{"1_side"}.
-#' @return A list with components:
-#' @return \item{resampling_method}{The resampling method.}
-#' @return \item{crude_pvalue_T1_1_side}{The one-sided crude p-value of the test based on v1 in Uno et al. (2015).}
-#' @return \item{crude_pvalue_T2_1_side}{The one-sided crude p-value of the test based on v2 in Uno et al. (2015).}
-#' @return \item{crude_pvalue_T1_2_side}{The two-sided crude p-value of the test based on v1 in Uno et al. (2015).}
-#' @return \item{crude_pvalue_T2_2_side}{The two-sided crude p-value of the test based on v2 in Uno et al. (2015).}
-#' @return \item{bona_fide_pvalue_T1_1_side}{The one-sided bona-fide p-value of the test based on v1 in Uno et al. (2015).}
-#' @return \item{bona_fide_pvalue_T2_1_side}{The one-sided bona-fide p-value of the test based on v2 in Uno et al. (2015).}
-#' @return \item{bona_fide_pvalue_T1_2_side}{The two-sided bona-fide p-value of the test based on v1 in Uno et al. (2015).}
-#' @return \item{bona_fide_pvalue_T2_2_side}{The two-sided bona-fide p-value of the test based on v2 in Uno et al. (2015).}
-#' @seealso
-#'  survival
-#' @references
-#'  Uno H, Tian L, Claggett B, Wei LJ. A versatile test for equality of two survival functions based on weighted differences of Kaplan-Meier curves.
-#'  Statistics in Medicine 2015, 34, 3680-3695. doi:10.1002/sim.6591.
-#' @name   AWKMT2
-#' @aliases AWKMT2
-#' @import survival
-#' @importFrom stats rexp rmultinom
-#' @examples
-#'  D        = survival::pbc[1:312, c(2,3,4)] #The pbc data from 'survival' package
-#'  D$status = as.numeric(D$status==2)
-#'  D$trt    = as.numeric(D$trt==2)
-#'  names(D) = c("time", "status", "arm")
-#'  tau      = max(D[D[,2]==1,1])
-#'  nmethod  = 10 #Recommended to specify at least 10000 (default) or larger.
-#'
-#'  a = AWKMT2(indata=D, tau=tau, c_first=0, c_last=4, c_by=0.1, method="permutation",
-#'             nmethod=nmethod, seed=1, v1=TRUE, v2=TRUE, test="1_side")
-#'  print(a)
-#'
-NULL
-
 ###############################################################################################
-# survAWKMT2 package (version 1.0.0)
+# survAWKMT2 package
 #
 #
 # funcKM2 (hidden)
@@ -187,6 +107,14 @@ funcAWKMT2_c1<- function(indata, t_idx, tau1, tau2, crange, test, type, obs_surv
   #status0 = g0$status
   #x0      = g0$time
 
+  #-- Check tau in each permuted group --
+  if(type=="permutation"){
+    if(tau2 > min(max(g1$time), max(g0$time))){
+      stop(paste0("During the permutation, the last observed time in at least one permuted group was shorter than tau (", tau2, "). ",
+                  "Please specify a smaller tau."), call.=FALSE)
+    }
+  }
+
   #-- Get stats1 using funcKM2 --
   if(type=="observe" | type=="permutation"){
     wk1 = funcKM2(data=g1, t_idx=t_idx, weight=NULL)
@@ -207,11 +135,12 @@ funcAWKMT2_c1<- function(indata, t_idx, tau1, tau2, crange, test, type, obs_surv
 
   #-- Get stats2 --
   times       = wk[ ,"t_idx"]
-  dt_diff     = c(0, diff(times))
+  dt_diff     = c(diff(pmin(times, tau2)), 0)
   dt_jump     = wk[ ,"n_event1"] + wk[ ,"n_event0"]
   tau_idx     = times > tau1 & times <= tau2
   wk          = cbind(wk, dt_diff, dt_jump, tau_idx)
-  wk          = wk[wk[ ,"tau_idx"]==1,]
+  wk          = wk[wk[ ,"tau_idx"]==1, , drop=FALSE]
+  keep_v1     = wk[ ,"dt_diff"] > 0
 
   survdiff    = wk[ ,"surv1"] - wk[ ,"surv0"]
   survdiff_se = sqrt(wk[ ,"SE1"]^2 + wk[ ,"SE0"]^2)
@@ -238,8 +167,9 @@ funcAWKMT2_c1<- function(indata, t_idx, tau1, tau2, crange, test, type, obs_surv
     tmp.cc  = t(VTM(crange, length(z1)))
     tmp.wt  = pmax(tmp.Z, tmp.cc)
     tmp.wtz = tmp.wt * tmp.Z
+    tmp.wtz[is.na(tmp.wtz)] = 0
     #--- integration with respect to time ---
-    T1_1_side = tmp.wtz %*% wk[ ,"dt_diff"] #V1
+    T1_1_side = tmp.wtz[ ,keep_v1, drop=FALSE] %*% wk[keep_v1, "dt_diff"] #V1
     #--- integration with respect to jump ---
     T2_1_side = tmp.wtz %*% wk[ ,"dt_jump"] #V2
 
@@ -259,7 +189,7 @@ funcAWKMT2_c1<- function(indata, t_idx, tau1, tau2, crange, test, type, obs_surv
     tmp.wt2  = pmax(tmp.Z2, tmp.cc2)
     tmp.wtz2 = tmp.wt2 * tmp.Z2
     #--- integration with respect to time ---
-    T1_2_side = tmp.wtz2 %*% wk[ ,"dt_diff"] #V1
+    T1_2_side = tmp.wtz2[ ,keep_v1, drop=FALSE] %*% wk[keep_v1, "dt_diff"] #V1
     #--- integration with respect to jump ---
     T2_2_side = tmp.wtz2 %*% wk[ ,"dt_jump"] #V2
 
@@ -275,17 +205,112 @@ funcAWKMT2_c1<- function(indata, t_idx, tau1, tau2, crange, test, type, obs_surv
 }
 NULL
 
-#' @export
 ################################################################################################################################################
 # AWKMT2 (main function)
 ################################################################################################################################################
+#' @name AWKMT2
+#' @aliases AWKMT2
+#' @title Adaptively Weighted Kaplan-Meier Tests
+#' @description Performs the two-sample tests based on adaptively weighted differences between two Kaplan-Meier curves proposed by Uno, Tian, Claggett and Wei (2015).
+#' @author Miki Horiguchi, Hajime Uno
+#' @references
+#' Uno H, Tian L, Claggett B, Wei LJ. A versatile test for equality of two survival functions based on weighted differences of Kaplan-Meier curves. Statistics in Medicine. 2015; 34:3680-3695. <doi:10.1002/sim.6591>
+#' @usage
+#' AWKMT2(indata, tau, c_first=0, c_last=4, c_by=0.1, method="permutation",
+#'        nmethod=10000, seed=1, v1=TRUE, v2=TRUE, test="1_side")
+#'
+#' @param indata          A data frame with exactly three columns. The 1st column is time-to-event variable, the 2nd column is event indicator (1=event, 0=censor), and the 3rd column is the treatment indicator (1=treat, 0=control). No missing values are allowed in this data frame.
+#' @param tau             A numeric value to specify the truncation time point. It should be specified so that subjects in both groups are still at risk at \code{tau}, and it must be shorter than or equal to the last observed time (including censored observations) in each group.
+#' @param c_first         A first number in range to specify the search area of "c" for the versatile tests by Uno et al. (2015). Default is \code{0}.
+#' @param c_last          A last number in range to specify the search area of "c" for the versatile tests by Uno et al. (2015). Default is \code{4}.
+#' @param c_by            A number to specify the search area of "c" for the versatile tests by Uno et al. (2015). Default is \code{0.1}.
+#' @param method          A name of the resampling method. It supports \code{"permutation"} (default) and \code{"perturbation"}.
+#' @param nmethod         A number of iterations for the resampling. Recommended to specify at least \code{10000} (default) or larger.
+#' @param seed            An integer value, used for the random number generation in the resampling procedures. Default is \code{1}.
+#' @param v1              Choice of the test statistic. When \code{TRUE} (default), v1 proposed by Uno et al. (2015) is used as a test statistic.
+#' @param v2              Choice of the test statistic. When \code{TRUE} (default), v2 proposed by Uno et al. (2015) is used as a test statistic.
+#' @param test            Specify \code{"1_side"} for the one-sided test where the alternative hypothesis is that treatment group is superior to control group with respect to survival.
+#'                        Specify \code{"2_side"} for the two-sided test where the alternative hypothesis is that treatment group is not equal to control group with respect to survival.
+#'                        Default is \code{"1_side"}.
+#' @return A list with components:
+#' @return \item{resampling_method}{The resampling method.}
+#' @return \item{crude_pvalue_T1_1_side}{The one-sided crude p-value of the test based on v1 in Uno et al. (2015).}
+#' @return \item{crude_pvalue_T2_1_side}{The one-sided crude p-value of the test based on v2 in Uno et al. (2015).}
+#' @return \item{crude_pvalue_T1_2_side}{The two-sided crude p-value of the test based on v1 in Uno et al. (2015).}
+#' @return \item{crude_pvalue_T2_2_side}{The two-sided crude p-value of the test based on v2 in Uno et al. (2015).}
+#' @return \item{bona_fide_pvalue_T1_1_side}{The one-sided bona-fide p-value of the test based on v1 in Uno et al. (2015).}
+#' @return \item{bona_fide_pvalue_T2_1_side}{The one-sided bona-fide p-value of the test based on v2 in Uno et al. (2015).}
+#' @return \item{bona_fide_pvalue_T1_2_side}{The two-sided bona-fide p-value of the test based on v1 in Uno et al. (2015).}
+#' @return \item{bona_fide_pvalue_T2_2_side}{The two-sided bona-fide p-value of the test based on v2 in Uno et al. (2015).}
+#' @seealso
+#' survival
+#' @import survival
+#' @importFrom stats rexp
+#' @examples
+#' D        = survival::pbc[1:312, c(2,3,4)] #The pbc data from 'survival' package
+#' D$status = as.numeric(D$status==2)
+#' D$trt    = as.numeric(D$trt==1)
+#' names(D) = c("time", "status", "arm")
+#' tau      = min(max(D$time[D$status==1 & D$arm==1]), max(D$time[D$status==1 & D$arm==0]))
+#' nmethod  = 10 #Recommended to specify at least 10000 (default) or larger.
+#'
+#' a = AWKMT2(indata=D, tau=tau, c_first=0, c_last=4, c_by=0.1, method="permutation",
+#'            nmethod=nmethod, seed=1, v1=TRUE, v2=TRUE, test="1_side")
+#' print(a)
+#' @export
 AWKMT2 <- function(indata, tau, c_first=0, c_last=4, c_by=0.1, method="permutation", nmethod=10000, seed=1, v1=TRUE, v2=TRUE, test="1_side"){
   rank2 <- function(x){
-    rank(x, ties.method="min")
+    rank(x, ties.method="max")
   }
   
-  #--
+  #-- Check indata --
+  if(!is.data.frame(indata) || ncol(indata)!=3){
+    stop("indata must be a data frame with exactly three columns: time, status, and arm, in this order.")
+  }
   names(indata) = c("time", "status", "arm")
+  if(!is.numeric(indata$time) || anyNA(indata$time) || any(indata$time<=0)){
+    stop("The 1st column of indata (time) must be numeric and greater than 0, with no missing values.")
+  }
+  if(!all(indata$status %in% c(0,1))){
+    stop("The 2nd column of indata (status) must be 0 (censor) or 1 (event), with no missing values.")
+  }
+  if(!all(indata$arm %in% c(0,1)) || !all(c(0,1) %in% indata$arm)){
+    stop("The 3rd column of indata (arm) must contain both 0 and 1, and no other values.")
+  }
+
+  #-- Check method, test, v1, v2, and nmethod --
+  if(length(method)!=1 || !all(method %in% c("permutation", "perturbation"))){
+    stop("method must be \"permutation\" or \"perturbation\".")
+  }
+  if(length(test)!=1 || !all(test %in% c("1_side", "2_side"))){
+    stop("test must be \"1_side\" or \"2_side\".")
+  }
+  if(!(isTRUE(v1) || isFALSE(v1)) || !(isTRUE(v2) || isFALSE(v2)) || (!v1 && !v2)){
+    stop("At least one of v1 and v2 must be TRUE.")
+  }
+  if(!is.numeric(nmethod) || length(nmethod)!=1 || !all(is.finite(nmethod)) || any(nmethod<2) || any(nmethod%%1!=0)){
+    stop("nmethod is not valid. An integer of at least 10000 is recommended.")
+  }
+  if(nmethod<10000){
+    warning("nmethod is less than 10000. At least 10000 is recommended.", call.=FALSE)
+  }
+  
+  #-- Check tau --
+  if(!is.numeric(tau) || length(tau)!=1 || is.na(tau) || tau<=0){
+    stop("tau must be a single positive number.")
+  }
+  tmax1 = max(indata$time[indata$arm==1])
+  tmax0 = max(indata$time[indata$arm==0])
+  if(tau > min(tmax1, tmax0)){
+    stop(paste0("tau (", tau, ") exceeds the last observed time (including censored observations) in at least one group ",
+                "(arm=1: ", tmax1, ", arm=0: ", tmax0, "). Please specify tau <= ", min(tmax1, tmax0), "."))
+  }
+  if(!any(indata$status==1 & indata$time<=tau, na.rm=TRUE)){
+    stop(paste0("No events were observed by tau (", tau, "). The test cannot be performed."))
+  }
+  if(v1 && !any(indata$status==1 & indata$time<tau, na.rm=TRUE)){
+    stop(paste0("No events were observed before tau (", tau, "). The test based on V1 cannot be performed."))
+  }
 
   #-- Get tau1 --
   tau1 = 0
@@ -382,6 +407,10 @@ AWKMT2 <- function(indata, tau, c_first=0, c_last=4, c_by=0.1, method="permutati
     ee_T2 = apply(-bb_T2, 2, rank2)-1
     ours_bona_T2 = apply(ee_T2, 1, min)/(nmethod-1)
 
+    if(method=="permutation" && (all(ours_bona_T1==1) || all(ours_bona_T2==1))){
+      stop("The test statistic was the same in all permutations, possibly because too few events were observed by tau. The test cannot be performed.", call.=FALSE)
+    }
+
     aa_crude_pvalue_T2  = rep(crude_T2, nmethod)
     ours_bona_pvalue_T2 = mean(ours_bona_T2 < aa_crude_pvalue_T2)
 
@@ -458,6 +487,10 @@ AWKMT2 <- function(indata, tau, c_first=0, c_last=4, c_by=0.1, method="permutati
     #-- T --
     ee_T        = apply(-bb_T, 2, rank2)-1
     ours_bona_T = apply(ee_T, 1, min)/(nmethod-1)
+
+    if(method=="permutation" && all(ours_bona_T==1)){
+      stop("The test statistic was the same in all permutations, possibly because too few events were observed by tau. The test cannot be performed.", call.=FALSE)
+    }
 
     aa_crude_pvalue_T  = rep(crude_T, nmethod)
     ours_bona_pvalue_T = mean(ours_bona_T < aa_crude_pvalue_T)

@@ -8,9 +8,9 @@ AWKMT2(indata, tau, c_first=0, c_last=4, c_by=0.1, method="permutation",
        nmethod=10000, seed=1, v1=TRUE, v2=TRUE, test="1_side")
 }
 \arguments{
-\item{indata}{A data matrix (data frame). The 1st column is time-to-event variable, the 2nd column is event indicator (1=event, 0=censor), and the 3rd column is the treatment indicator (1=treat, 0=control). No missing values are allowed in this data matrix.}
+\item{indata}{A data frame with exactly three columns. The 1st column is time-to-event variable, the 2nd column is event indicator (1=event, 0=censor), and the 3rd column is the treatment indicator (1=treat, 0=control). No missing values are allowed in this data frame.}
 
-\item{tau}{A numeric value to specify the time interval of interest. The end of study time will be a general choice.}
+\item{tau}{A numeric value to specify the truncation time point. It should be specified so that subjects in both groups are still at risk at \code{tau}, and it must be shorter than or equal to the last observed time (including censored observations) in each group.}
 
 \item{c_first}{A first number in range to specify the search area of "c" for the versatile tests by Uno et al. (2015). Default is \code{0}.}
 
@@ -57,23 +57,23 @@ A list with components:
 Performs the two-sample tests based on adaptively weighted differences between two Kaplan-Meier curves proposed by Uno, Tian, Claggett and Wei (2015).
 }
 \examples{
- D        = survival::pbc[1:312, c(2,3,4)] #The pbc data from 'survival' package
- D$status = as.numeric(D$status==2)
- D$trt    = as.numeric(D$trt==2)
- names(D) = c("time", "status", "arm")
- tau      = max(D[D[,2]==1,1])
- nmethod  = 10 #Recommended to specify at least 10000 (default) or larger.
+D        = survival::pbc[1:312, c(2,3,4)] #The pbc data from 'survival' package
+D$status = as.numeric(D$status==2)
+D$trt    = as.numeric(D$trt==1)
+names(D) = c("time", "status", "arm")
+tau      = min(max(D$time[D$status==1 & D$arm==1]), max(D$time[D$status==1 & D$arm==0]))
+nmethod  = 10 #Recommended to specify at least 10000 (default) or larger.
 
- a = AWKMT2(indata=D, tau=tau, c_first=0, c_last=4, c_by=0.1, method="permutation",
-            nmethod=nmethod, seed=1, v1=TRUE, v2=TRUE, test="1_side")
- print(a)
-
+a = AWKMT2(indata=D, tau=tau, c_first=0, c_last=4, c_by=0.1, method="permutation",
+           nmethod=nmethod, seed=1, v1=TRUE, v2=TRUE, test="1_side")
+print(a)
 }
 \references{
-Uno H, Tian L, Claggett B, Wei LJ. A versatile test for equality of two survival functions based on weighted differences of Kaplan-Meier curves.
- Statistics in Medicine 2015, 34, 3680-3695.
+Uno H, Tian L, Claggett B, Wei LJ. A versatile test for equality of two survival functions based on weighted differences of Kaplan-Meier curves. Statistics in Medicine. 2015; 34:3680-3695. <doi:10.1002/sim.6591>
 }
 \seealso{
 survival
 }
-
+\author{
+Miki Horiguchi, Hajime Uno
+}

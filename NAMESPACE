@@ -3,4 +3,3 @@
 export(AWKMT2)
 import(survival)
 importFrom(stats,rexp)
-importFrom(stats,rmultinom)
