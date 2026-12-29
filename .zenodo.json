@@ -1,0 +1,34 @@
+{
+  "title": "survAWKMT2: Two-Sample Tests Based on Differences of Kaplan-Meier Curves",
+  "upload_type": "software",
+  "description": "<p>The survAWKMT2 package provides tests for equality of two survival functions based on integrated weighted differences of two Kaplan-Meier curves (Uno et al. (2015)).</p>",
+  "creators": [
+    {
+      "name": "Horiguchi, Miki",
+      "affiliation": "Dana-Farber Cancer Institute",
+      "orcid": "0000-0002-9800-1954"
+    },
+    {
+      "name": "Uno, Hajime",
+      "affiliation": "Dana-Farber Cancer Institute",
+      "orcid": "0000-0003-0622-8471"
+    }
+  ],
+  "license": "gpl-2.0-only",
+  "access_right": "open",
+  "keywords": [
+    "R package",
+    "survival analysis",
+    "Kaplan-Meier",
+    "two-sample test",
+    "time-to-event data",
+    "clinical trials"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1002/sim.6591",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    }
+  ]
+}
